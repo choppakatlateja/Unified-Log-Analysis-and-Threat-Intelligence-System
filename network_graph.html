@@ -1,0 +1,250 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 600px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "red", "font": {"color": "white"}, "id": "C1250", "label": "C1250", "shape": "dot", "size": 10, "title": "Computer: C1250"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C586", "label": "C586", "shape": "dot", "size": 10, "title": "Computer: C586"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1035", "label": "C1035", "shape": "dot", "size": 10, "title": "Computer: C1035"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1492", "label": "C1492", "shape": "dot", "size": 10, "title": "Computer: C1492"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1920", "label": "C1920", "shape": "dot", "size": 10, "title": "Computer: C1920"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C988", "label": "C988", "shape": "dot", "size": 10, "title": "Computer: C988"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C574", "label": "C574", "shape": "dot", "size": 10, "title": "Computer: C574"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1020", "label": "C1020", "shape": "dot", "size": 10, "title": "Computer: C1020"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1021", "label": "C1021", "shape": "dot", "size": 10, "title": "Computer: C1021"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C625", "label": "C625", "shape": "dot", "size": 10, "title": "Computer: C625"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C3450", "label": "C3450", "shape": "dot", "size": 10, "title": "Computer: C3450"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1798", "label": "C1798", "shape": "dot", "size": 10, "title": "Computer: C1798"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2052", "label": "C2052", "shape": "dot", "size": 10, "title": "Computer: C2052"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C784", "label": "C784", "shape": "dot", "size": 10, "title": "Computer: C784"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2191", "label": "C2191", "shape": "dot", "size": 10, "title": "Computer: C2191"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C965", "label": "C965", "shape": "dot", "size": 10, "title": "Computer: C965"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C815", "label": "C815", "shape": "dot", "size": 10, "title": "Computer: C815"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1069", "label": "C1069", "shape": "dot", "size": 10, "title": "Computer: C1069"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1085", "label": "C1085", "shape": "dot", "size": 10, "title": "Computer: C1085"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C612", "label": "C612", "shape": "dot", "size": 10, "title": "Computer: C612"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1151", "label": "C1151", "shape": "dot", "size": 10, "title": "Computer: C1151"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1154", "label": "C1154", "shape": "dot", "size": 10, "title": "Computer: C1154"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C119", "label": "C119", "shape": "dot", "size": 10, "title": "Computer: C119"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C528", "label": "C528", "shape": "dot", "size": 10, "title": "Computer: C528"}, {"color": "red", "font": {"color": "white"}, "id": "C1444", "label": "C1444", "shape": "dot", "size": 10, "title": "Computer: C1444"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2695", "label": "C2695", "shape": "dot", "size": 10, "title": "Computer: C2695"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C62", "label": "C62", "shape": "dot", "size": 10, "title": "Computer: C62"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1218", "label": "C1218", "shape": "dot", "size": 10, "title": "Computer: C1218"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C529", "label": "C529", "shape": "dot", "size": 10, "title": "Computer: C529"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C608", "label": "C608", "shape": "dot", "size": 10, "title": "Computer: C608"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1241", "label": "C1241", "shape": "dot", "size": 10, "title": "Computer: C1241"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1314", "label": "C1314", "shape": "dot", "size": 10, "title": "Computer: C1314"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C467", "label": "C467", "shape": "dot", "size": 10, "title": "Computer: C467"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2485", "label": "C2485", "shape": "dot", "size": 10, "title": "Computer: C2485"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C144", "label": "C144", "shape": "dot", "size": 10, "title": "Computer: C144"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1504", "label": "C1504", "shape": "dot", "size": 10, "title": "Computer: C1504"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1543", "label": "C1543", "shape": "dot", "size": 10, "title": "Computer: C1543"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1065", "label": "C1065", "shape": "dot", "size": 10, "title": "Computer: C1065"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C688", "label": "C688", "shape": "dot", "size": 10, "title": "Computer: C688"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C457", "label": "C457", "shape": "dot", "size": 10, "title": "Computer: C457"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C516", "label": "C516", "shape": "dot", "size": 10, "title": "Computer: C516"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C456", "label": "C456", "shape": "dot", "size": 10, "title": "Computer: C456"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1727", "label": "C1727", "shape": "dot", "size": 10, "title": "Computer: C1727"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1881", "label": "C1881", "shape": "dot", "size": 10, "title": "Computer: C1881"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2516", "label": "C2516", "shape": "dot", "size": 10, "title": "Computer: C2516"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C175", "label": "C175", "shape": "dot", "size": 10, "title": "Computer: C175"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1767", "label": "C1767", "shape": "dot", "size": 10, "title": "Computer: C1767"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1934", "label": "C1934", "shape": "dot", "size": 10, "title": "Computer: C1934"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1975", "label": "C1975", "shape": "dot", "size": 10, "title": "Computer: C1975"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2067", "label": "C2067", "shape": "dot", "size": 10, "title": "Computer: C2067"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2095", "label": "C2095", "shape": "dot", "size": 10, "title": "Computer: C2095"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C210", "label": "C210", "shape": "dot", "size": 10, "title": "Computer: C210"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2434", "label": "C2434", "shape": "dot", "size": 10, "title": "Computer: C2434"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2622", "label": "C2622", "shape": "dot", "size": 10, "title": "Computer: C2622"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2648", "label": "C2648", "shape": "dot", "size": 10, "title": "Computer: C2648"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2700", "label": "C2700", "shape": "dot", "size": 10, "title": "Computer: C2700"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C28", "label": "C28", "shape": "dot", "size": 10, "title": "Computer: C28"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C282", "label": "C282", "shape": "dot", "size": 10, "title": "Computer: C282"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C3", "label": "C3", "shape": "dot", "size": 10, "title": "Computer: C3"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C316", "label": "C316", "shape": "dot", "size": 10, "title": "Computer: C316"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C3236", "label": "C3236", "shape": "dot", "size": 10, "title": "Computer: C3236"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C3327", "label": "C3327", "shape": "dot", "size": 10, "title": "Computer: C3327"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C495", "label": "C495", "shape": "dot", "size": 10, "title": "Computer: C495"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C520", "label": "C520", "shape": "dot", "size": 10, "title": "Computer: C520"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C553", "label": "C553", "shape": "dot", "size": 10, "title": "Computer: C553"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C555", "label": "C555", "shape": "dot", "size": 10, "title": "Computer: C555"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C101", "label": "C101", "shape": "dot", "size": 10, "title": "Computer: C101"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C580", "label": "C580", "shape": "dot", "size": 10, "title": "Computer: C580"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C600", "label": "C600", "shape": "dot", "size": 10, "title": "Computer: C600"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C653", "label": "C653", "shape": "dot", "size": 10, "title": "Computer: C653"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C660", "label": "C660", "shape": "dot", "size": 10, "title": "Computer: C660"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C674", "label": "C674", "shape": "dot", "size": 10, "title": "Computer: C674"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C725", "label": "C725", "shape": "dot", "size": 10, "title": "Computer: C725"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C740", "label": "C740", "shape": "dot", "size": 10, "title": "Computer: C740"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C748", "label": "C748", "shape": "dot", "size": 10, "title": "Computer: C748"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C820", "label": "C820", "shape": "dot", "size": 10, "title": "Computer: C820"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C90", "label": "C90", "shape": "dot", "size": 10, "title": "Computer: C90"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C977", "label": "C977", "shape": "dot", "size": 10, "title": "Computer: C977"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2493", "label": "C2493", "shape": "dot", "size": 10, "title": "Computer: C2493"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1862", "label": "C1862", "shape": "dot", "size": 10, "title": "Computer: C1862"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C229", "label": "C229", "shape": "dot", "size": 10, "title": "Computer: C229"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C419", "label": "C419", "shape": "dot", "size": 10, "title": "Computer: C419"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1709", "label": "C1709", "shape": "dot", "size": 10, "title": "Computer: C1709"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1708", "label": "C1708", "shape": "dot", "size": 10, "title": "Computer: C1708"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1932", "label": "C1932", "shape": "dot", "size": 10, "title": "Computer: C1932"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1931", "label": "C1931", "shape": "dot", "size": 10, "title": "Computer: C1931"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2093", "label": "C2093", "shape": "dot", "size": 10, "title": "Computer: C2093"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2092", "label": "C2092", "shape": "dot", "size": 10, "title": "Computer: C2092"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C2800", "label": "C2800", "shape": "dot", "size": 10, "title": "Computer: C2800"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1484", "label": "C1484", "shape": "dot", "size": 10, "title": "Computer: C1484"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1750", "label": "C1750", "shape": "dot", "size": 10, "title": "Computer: C1750"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "U20", "label": "U20", "shape": "dot", "size": 10, "title": "Computer: U20"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C716", "label": "C716", "shape": "dot", "size": 10, "title": "Computer: C716"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1603", "label": "C1603", "shape": "dot", "size": 10, "title": "Computer: C1603"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1720", "label": "C1720", "shape": "dot", "size": 10, "title": "Computer: C1720"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1922", "label": "C1922", "shape": "dot", "size": 10, "title": "Computer: C1922"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C798", "label": "C798", "shape": "dot", "size": 10, "title": "Computer: C798"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C1730", "label": "C1730", "shape": "dot", "size": 10, "title": "Computer: C1730"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "TGT", "label": "TGT", "shape": "dot", "size": 10, "title": "Computer: TGT"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "U26", "label": "U26", "shape": "dot", "size": 10, "title": "Computer: U26"}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "C616", "label": "C616", "shape": "dot", "size": 10, "title": "Computer: C616"}]);
+                  edges = new vis.DataSet([{"from": "C1250", "to": "C586", "width": 1}, {"from": "C586", "to": "C586", "width": 1}, {"from": "C586", "to": "C1035", "width": 1}, {"from": "C586", "to": "C1492", "width": 1}, {"from": "C586", "to": "C1920", "width": 1}, {"from": "C988", "to": "C988", "width": 1}, {"from": "C988", "to": "C574", "width": 1}, {"from": "C1020", "to": "C1020", "width": 1}, {"from": "C1021", "to": "C625", "width": 1}, {"from": "C625", "to": "C625", "width": 1}, {"from": "C625", "to": "C3450", "width": 1}, {"from": "C625", "to": "C1798", "width": 1}, {"from": "C625", "to": "C2052", "width": 1}, {"from": "C625", "to": "C784", "width": 1}, {"from": "C625", "to": "C2191", "width": 1}, {"from": "C625", "to": "C965", "width": 1}, {"from": "C625", "to": "C815", "width": 1}, {"from": "C1069", "to": "C1069", "width": 1}, {"from": "C1085", "to": "C612", "width": 1}, {"from": "C1085", "to": "C1085", "width": 1}, {"from": "C612", "to": "C612", "width": 1}, {"from": "C1151", "to": "C1151", "width": 1}, {"from": "C1154", "to": "C1154", "width": 1}, {"from": "C119", "to": "C528", "width": 1}, {"from": "C528", "to": "C1444", "width": 1}, {"from": "C528", "to": "C1492", "width": 1}, {"from": "C528", "to": "C528", "width": 1}, {"from": "C528", "to": "C2695", "width": 1}, {"from": "C528", "to": "C62", "width": 1}, {"from": "C528", "to": "C2191", "width": 1}, {"from": "C1218", "to": "C529", "width": 1}, {"from": "C529", "to": "C529", "width": 1}, {"from": "C529", "to": "C608", "width": 1}, {"from": "C1241", "to": "C1241", "width": 1}, {"from": "C1314", "to": "C467", "width": 1}, {"from": "C467", "to": "C1492", "width": 1}, {"from": "C467", "to": "C467", "width": 1}, {"from": "C467", "to": "C2485", "width": 1}, {"from": "C467", "to": "C608", "width": 1}, {"from": "C144", "to": "C144", "width": 1}, {"from": "C1492", "to": "C1492", "width": 1}, {"from": "C1492", "to": "C1798", "width": 1}, {"from": "C1504", "to": "C1504", "width": 1}, {"from": "C1543", "to": "C1543", "width": 1}, {"from": "C1065", "to": "C1065", "width": 1}, {"from": "C1065", "to": "C688", "width": 1}, {"from": "C457", "to": "C457", "width": 1}, {"from": "C457", "to": "C516", "width": 1}, {"from": "C457", "to": "C456", "width": 1}, {"from": "C1727", "to": "C1881", "width": 1}, {"from": "C1727", "to": "C2516", "width": 1}, {"from": "C175", "to": "C175", "width": 1}, {"from": "C1767", "to": "C1767", "width": 1}, {"from": "C1934", "to": "C1934", "width": 1}, {"from": "C1975", "to": "C1975", "width": 1}, {"from": "C2067", "to": "C2067", "width": 1}, {"from": "C2095", "to": "C2095", "width": 1}, {"from": "C210", "to": "C210", "width": 1}, {"from": "C2434", "to": "C2434", "width": 1}, {"from": "C2622", "to": "C2622", "width": 1}, {"from": "C2648", "to": "C2648", "width": 1}, {"from": "C2700", "to": "C2700", "width": 1}, {"from": "C28", "to": "C28", "width": 1}, {"from": "C282", "to": "C282", "width": 1}, {"from": "C3", "to": "C3", "width": 1}, {"from": "C316", "to": "C316", "width": 1}, {"from": "C3236", "to": "C3236", "width": 1}, {"from": "C3327", "to": "C3327", "width": 1}, {"from": "C495", "to": "C495", "width": 1}, {"from": "C520", "to": "C520", "width": 1}, {"from": "C553", "to": "C553", "width": 1}, {"from": "C553", "to": "C574", "width": 1}, {"from": "C555", "to": "C555", "width": 1}, {"from": "C101", "to": "C101", "width": 1}, {"from": "C101", "to": "C574", "width": 1}, {"from": "C580", "to": "C580", "width": 1}, {"from": "C600", "to": "C600", "width": 1}, {"from": "C653", "to": "C653", "width": 1}, {"from": "C660", "to": "C660", "width": 1}, {"from": "C674", "to": "C674", "width": 1}, {"from": "C725", "to": "C725", "width": 1}, {"from": "C740", "to": "C740", "width": 1}, {"from": "C748", "to": "C748", "width": 1}, {"from": "C820", "to": "C820", "width": 1}, {"from": "C90", "to": "C90", "width": 1}, {"from": "C977", "to": "C977", "width": 1}, {"from": "C2493", "to": "C2493", "width": 1}, {"from": "C1862", "to": "C1862", "width": 1}, {"from": "C229", "to": "C229", "width": 1}, {"from": "C419", "to": "C419", "width": 1}, {"from": "C2191", "to": "C2191", "width": 1}, {"from": "C1709", "to": "C1708", "width": 1}, {"from": "C1709", "to": "C1709", "width": 1}, {"from": "C1932", "to": "C1931", "width": 1}, {"from": "C1932", "to": "C1932", "width": 1}, {"from": "C2093", "to": "C2092", "width": 1}, {"from": "C2093", "to": "C2093", "width": 1}, {"from": "C2800", "to": "C2800", "width": 1}, {"from": "C1484", "to": "C1484", "width": 1}, {"from": "C1750", "to": "U20", "width": 1}, {"from": "U20", "to": "C716", "width": 1}, {"from": "C716", "to": "C716", "width": 1}, {"from": "C1603", "to": "C1603", "width": 1}, {"from": "C1720", "to": "C1720", "width": 1}, {"from": "C1922", "to": "C1922", "width": 1}, {"from": "C798", "to": "C798", "width": 1}, {"from": "C1730", "to": "C1730", "width": 1}, {"from": "C1730", "to": "TGT", "width": 1}, {"from": "C1730", "to": "U26", "width": 1}, {"from": "C616", "to": "C616", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
